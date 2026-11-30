@@ -1,170 +1,179 @@
+9:42 PM
+You sent
 <!DOCTYPE html>
 <html lang="mn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="theme-color" content="#4f46e5" />
   <title>SchoolMate</title>
-  <script src="https://tailwindcss.com"></script>
   <style>
-    * { -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: #f4f5ff; color: #1e1b4b; padding-bottom: 84px; }
-    .card { background: #ffffff; border-radius: 20px; box-shadow: 0 4px 20px rgba(79, 70, 229, 0.06); }
-    .grad { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); }
-    .nav-btn.active { color: #4f46e5; font-weight: 700; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f3f4ff; color: #1e1b4b; padding-bottom: 86px; min-height: 100vh; }
     .hide { display: none !important; }
+    .grad { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); color: #fff; }
+    .card { background: #fff; border-radius: 20px; padding: 16px; box-shadow: 0 4px 18px rgba(79, 70, 229, 0.07); margin-bottom: 14px; }
+    .container { max-width: 460px; margin: 0 auto; padding: 16px; }
+    
+    /* Auth Screen */
+    .auth-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .auth-box { background: #fff; width: 100%; max-width: 400px; border-radius: 26px; padding: 28px 24px; box-shadow: 0 10px 30px rgba(79, 70, 229, 0.12); }
+    .logo-badge { width: 56px; height: 56px; border-radius: 18px; display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; margin-bottom: 14px; box-shadow: 0 6px 16px rgba(79, 70, 229, 0.3); }
+    
+    /* Inputs & Buttons */
+    input, textarea { width: 100%; padding: 13px 14px; border-radius: 14px; border: 1.5px solid #e0e7ff; background: #f8f9ff; font-size: 14px; color: #1e1b4b; margin-bottom: 10px; outline: none; transition: 0.2s; }
+    input:focus, textarea:focus { border-color: #4f46e5; background: #fff; }
+    .btn { width: 100%; padding: 14px; border: none; border-radius: 14px; font-size: 15px; font-weight: 700; cursor: pointer; transition: 0.15s; }
+    .btn:active { transform: scale(0.97); }
+    .btn-danger { background: #fff1f2; color: #e11d48; margin-top: 8px; }
+    .btn-sm { background: none; border: none; color: #4f46e5; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-del { background: #fff1f2; border: none; color: #e11d48; font-size: 12px; font-weight: 600; padding: 6px 10px; border-radius: 10px; cursor: pointer; }
+
+    /* Header & Banner */
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .avatar { width: 42px; height: 42px; border-radius: 50%; border: none; font-weight: 700; font-size: 16px; cursor: pointer; box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25); }
+    .banner { border-radius: 24px; padding: 20px; margin-bottom: 16px; box-shadow: 0 8px 24px rgba(79, 70, 229, 0.22); }
+    .progress-box { background: rgba(255, 255, 255, 0.18); border-radius: 14px; padding: 12px; margin-top: 14px; }
+    .bar-bg { width: 100%; height: 8px; background: rgba(255, 255, 255, 0.28); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .bar-fill { height: 100%; background: #fff; border-radius: 99px; transition: width 0.3s; }
+
+    /* Lists & Rows */
+    .row-between { display: flex; justify-content: space-between; align-items: center; }
+    .pill-item { background: #f5f6ff; padding: 11px 13px; border-radius: 13px; margin-top: 8px; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
+    .days-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 10px; }
+    .day-btn { padding: 9px 14px; border-radius: 12px; border: none; font-size: 13px; font-weight: 600; background: #fff; color: #475569; cursor: pointer; white-space: nowrap; }
+    .day-btn.active { background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); color: #fff; box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .hw-check { width: 20px; height: 20px; margin: 0; accent-color: #4f46e5; cursor: pointer; }
+    .done-text { text-decoration: line-through; color: #94a3b8; }
+
+    /* Bottom Navigation */
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid #e0e7ff; display: flex; justify-content: space-around; padding: 8px 4px 14px; z-index: 100; }
+    .nav-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: #94a3b8; cursor: pointer; }
+    .nav-btn span { font-size: 18px; }
+    .nav-btn.active { color: #4f46e5; font-weight: 700; }
   </style>
 </head>
 <body>
 
-  <!-- Нэвтрэх хэсэг -->
-  <div id="authScreen" class="min-h-screen flex items-center justify-center p-5">
-    <div class="card w-full max-w-md p-7">
-      <div class="w-14 h-14 rounded-2xl grad text-white flex items-center justify-center text-2xl font-bold mb-4 shadow-lg">S</div>
-      <h1 class="text-2xl font-bold text-indigo-950">SchoolMate</h1>
-      <p class="text-sm text-slate-500 mb-6">Сурагчийн ухаалаг туслах апп</p>
-      <div class="space-y-3">
-        <input id="loginName" type="text" placeholder="Таны нэр (Жишээ: Бат-Эрдэнэ)" class="w-full p-3.5 rounded-xl border border-indigo-100 bg-indigo-50/40 focus:outline-none focus:border-indigo-500" />
-        <input id="loginGrade" type="text" placeholder="Анги, бүлэг (Жишээ: 11А анги)" class="w-full p-3.5 rounded-xl border border-indigo-100 bg-indigo-50/40 focus:outline-none focus:border-indigo-500" />
-        <input id="loginPin" type="password" maxlength="4" placeholder="4 оронтой нууц код (ПИН)" class="w-full p-3.5 rounded-xl border border-indigo-100 bg-indigo-50/40 focus:outline-none focus:border-indigo-500" />
-        <button onclick="loginUser()" class="w-full py-3.5 rounded-xl grad text-white font-semibold shadow-md active:scale-95 transition">Нэвтрэх / Бүртгүүлэх</button>
-      </div>
-      <p id="authErr" class="text-xs text-rose-500 mt-3 text-center hide"></p>
+  <!-- НЭВТРЭХ ХЭСЭГ -->
+  <div id="authScreen" class="auth-wrap">
+    <div class="auth-box">
+      <div class="logo-badge grad">S</div>
+      <h1 style="font-size: 26px; font-weight: 800; color: #1e1b4b;">SchoolMate</h1>
+      <p style="font-size: 14px; color: #64748b; margin-bottom: 22px;">Сурагчийн ухаалаг туслах апп</p>
+      <input id="loginName" type="text" placeholder="Таны нэр (Жишээ: Бат-Эрдэнэ)" />
+      <input id="loginGrade" type="text" placeholder="Анги, бүлэг (Жишээ: 11А анги)" />
+      <input id="loginPin" type="password" inputmode="numeric" maxlength="4" placeholder="4 оронтой нууц код (ПИН)" />
+      <button onclick="loginUser()" class="btn grad" style="margin-top: 4px;">Нэвтрэх / Бүртгүүлэх</button>
+      <p id="authErr" style="color: #e11d48; font-size: 13px; text-align: center; margin-top: 12px;" class="hide"></p>
     </div>
   </div>
 
-  <!-- Үндсэн апп -->
-  <div id="mainApp" class="max-w-md mx-auto p-4 hide">
-    <!-- Дээд хэсэг -->
-    <div class="flex justify-between items-center mb-4 pt-1">
+  <!-- ҮНДСЭН АПП -->
+  <div id="mainApp" class="container hide">
+    <div class="header">
       <div>
-        <p class="text-xs text-indigo-500 font-semibold">SchoolMate</p>
-        <h2 id="topTitle" class="text-xl font-bold text-indigo-950">Нүүр хуудас</h2>
+        <p style="font-size: 12px; color: #6366f1; font-weight: 700;">SchoolMate</p>
+        <h2 id="topTitle" style="font-size: 21px; font-weight: 800;">Нүүр хуудас</h2>
       </div>
-      <button onclick="switchTab('profile')" class="w-10 h-10 rounded-full grad text-white font-bold flex items-center justify-center shadow" id="avatarBtn">С</button>
+      <button onclick="switchTab('profile')" class="avatar grad" id="avatarBtn">С</button>
     </div>
 
-    <!-- 1. DASHBOARD -->
-    <section id="tab-home" class="space-y-4">
-      <div class="grad text-white p-5 rounded-3xl shadow-lg">
-        <p class="text-indigo-100 text-sm">Сайн уу,</p>
-        <h3 id="welcomeName" class="text-2xl font-bold mt-0.5">Сурагч</h3>
-        <p id="welcomeGrade" class="text-xs text-indigo-100 mt-1">Анги</p>
-        <div class="mt-4 bg-white/15 rounded-2xl p-3">
-          <div class="flex justify-between text-xs mb-1.5">
+    <!-- 1. НҮҮР ХУУДАС -->
+    <section id="tab-home">
+      <div class="banner grad">
+        <p style="font-size: 13px; opacity: 0.85;">Сайн уу,</p>
+        <h3 id="welcomeName" style="font-size: 24px; font-weight: 800; margin-top: 2px;">Сурагч</h3>
+        <p id="welcomeGrade" style="font-size: 13px; opacity: 0.85; margin-top: 2px;">Анги</p>
+        <div class="progress-box">
+          <div class="row-between" style="font-size: 12px; font-weight: 600;">
             <span>Өнөөдрийн даалгаврын явц</span>
             <span id="progressText">0%</span>
           </div>
-          <div class="w-full bg-white/25 h-2 rounded-full overflow-hidden">
-            <div id="progressBar" class="bg-white h-full transition-all" style="width: 0%"></div>
-          </div>
+          <div class="bar-bg"><div id="progressBar" class="bar-fill" style="width: 0%"></div></div>
         </div>
       </div>
 
-      <div class="card p-4">
-        <div class="flex justify-between items-center mb-2">
-          <h4 class="font-bold text-sm text-indigo-950">📅 Өнөөдрийн хичээл</h4>
-          <button onclick="switchTab('schedule')" class="text-xs text-indigo-600 font-semibold">Бүгдийг харах</button>
+      <div class="card">
+        <div class="row-between">
+          <h4 style="font-size: 15px;">📅 Өнөөдрийн хичээл</h4>
+          <button onclick="switchTab('schedule')" class="btn-sm">Бүгдийг харах</button>
         </div>
-        <div id="dashSchedule" class="space-y-2 text-sm"></div>
+        <div id="dashSchedule"></div>
       </div>
 
-      <div class="card p-4">
-        <div class="flex justify-between items-center mb-2">
-          <h4 class="font-bold text-sm text-indigo-950">📝 Хийх гэрийн даалгавар</h4>
-          <button onclick="switchTab('homework')" class="text-xs text-indigo-600 font-semibold">Нэмэх</button>
+      <div class="card">
+        <div class="row-between">
+          <h4 style="font-size: 15px;">📝 Хийх гэрийн даалгавар</h4>
+          <button onclick="switchTab('homework')" class="btn-sm">+ Нэмэх</button>
         </div>
-        <div id="dashHomework" class="space-y-2 text-sm"></div>
+        <div id="dashHomework"></div>
       </div>
 
-      <div class="card p-4">
-        <div class="flex justify-between items-center mb-2">
-          <h4 class="font-bold text-sm text-indigo-950">⏰ Ойртож буй шалгалт</h4>
-          <button onclick="switchTab('exams')" class="text-xs text-indigo-600 font-semibold">Бүгд</button>
+      <div class="card">
+        <div class="row-between">
+          <h4 style="font-size: 15px;">⏰ Ойртож буй шалгалт</h4>
+          <button onclick="switchTab('exams')" class="btn-sm">Бүгд</button>
         </div>
-        <div id="dashExams" class="space-y-2 text-sm"></div>
+        <div id="dashExams"></div>
       </div>
     </section>
 
-    <!-- 2. SCHEDULE -->
-    <section id="tab-schedule" class="space-y-4 hide">
-      <div class="flex gap-1.5 overflow-x-auto pb-1" id="dayButtons"></div>
-      <div class="card p-4 space-y-3">
-        <h4 class="font-bold text-sm text-indigo-950">Хичээл нэмэх</h4>
-        <div class="grid grid-cols-2 gap-2">
-          <input id="schSub" placeholder="Хичээлийн нэр" class="col-span-2 p-2.5 text-sm rounded-xl border border-indigo-100 bg-indigo-50/30" />
-          <input id="schTime" placeholder="Цаг (08:00 - 08:40)" class="p-2.5 text-sm rounded-xl border border-indigo-100 bg-indigo-50/30" />
-          <input id="schRoom" placeholder="Анги (302 тоот)" class="p-2.5 text-sm rounded-xl border border-indigo-100 bg-indigo-50/30" />
+    <!-- 2. ХИЧЭЭЛИЙН ХУВААРЬ -->
+    <section id="tab-schedule" class="hide">
+      <div class="days-row" id="dayButtons"></div>
+      <div class="card">
+        <h4 style="font-size: 15px; margin-bottom: 10px;">Хичээл нэмэх</h4>
+        <input id="schSub" placeholder="Хичээлийн нэр (Жишээ: Математик)" />
+        <div class="grid-2">
+          <input id="schTime" placeholder="Цаг (08:00 - 08:40)" />
+          <input id="schRoom" placeholder="Анги (302 тоот)" />
         </div>
-        <button onclick="addSchedule()" class="w-full py-2.5 rounded-xl grad text-white text-sm font-semibold">+ Хуваарьт нэмэх</button>
+        <button onclick="addSchedule()" class="btn grad">+ Хуваарьт нэмэх</button>
       </div>
-      <div id="scheduleList" class="space-y-2.5"></div>
+      <div id="scheduleList"></div>
     </section>
 
-    <!-- 3. HOMEWORK -->
-    <section id="tab-homework" class="space-y-4 hide">
-      <div class="card p-4 space-y-3">
-        <h4 class="font-bold text-sm text-indigo-950">Шинэ гэрийн даалгавар</h4>
-        <input id="hwSub" placeholder="Хичээл (Жишээ: Математик)" class="w-full p-2.5 text-sm rounded-xl border border-indigo-100 bg-indigo-50/30" />
-        <input id="hwTitle" placeholder="Даалгаврын утга (Хуудас 45, бодлого 1-5)" class="w-full p-2.5 text-sm rounded-xl border border-indigo-100 bg-indigo-50/30" />
-        <input id="hwDate" type="date" class="w-full p-2.5 text-sm rounded-xl border border-indigo-100 bg-indigo-50/30" />
-        <button onclick="addHomework()" class="w-full py-2.5 rounded-xl grad text-white text-sm font-semibold">+ Даалгавар нэмэх</button>
+    <!-- 3. ГЭРИЙН ДААЛГАВАР -->
+    <section id="tab-homework" class="hide">
+      <div class="card">
+        <h4 style="font-size: 15px; margin-bottom: 10px;">Шинэ гэрийн даалгавар</h4>
+        <input id="hwSub" placeholder="Хичээл (Жишээ: Физик)" />
+        <input id="hwTitle" placeholder="Даалгавар (Хуудас 45, бодлого 1-5)" />
+        <input id="hwDate" type="date" />
+        <button onclick="addHomework()" class="btn grad">+ Даалгавар нэмэх</button>
       </div>
-      <div id="homeworkList" class="space-y-2.5"></div>
+      <div id="homeworkList"></div>
     </section>
 
-    <!-- 4. NOTES -->
-    <section id="tab-notes" class="space-y-4 hide">
-      <input id="noteSearch" oninput="renderAll()" placeholder="🔍 Тэмдэглэл хайх..." class="w-full p-3 text-sm rounded-2xl bg-white shadow-sm border border-indigo-50" />
-      <div class="card p-4 space-y-3">
-        <h4 class="font-bold text-sm text-indigo-950">Шинэ тэмдэглэл</h4>
-        <input id="noteSub" placeholder="Хичээл (Жишээ: Түүх)" class="w-full p-2.5 text-sm rounded-xl border border-indigo-100 bg-indigo-50/30" />
-        <textarea id="noteBody" rows="3" placeholder="Хичээлийн товч тэмдэглэл..." class="w-full p-2.5 text-sm rounded-xl border border-indigo-100 bg-indigo-50/30"></textarea>
-        <button onclick="addNote()" class="w-full py-2.5 rounded-xl grad text-white text-sm font-semibold">+ Хадгалах</button>
+    <!-- 4. ТЭМДЭГЛЭЛ -->
+    <section id="tab-notes" class="hide">
+      <input id="noteSearch" oninput="renderAll()" placeholder="🔍 Тэмдэглэл хайх..." style="background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.04);" />
+      <div class="card">
+        <h4 style="font-size: 15px; margin-bottom: 10px;">Шинэ тэмдэглэл</h4>
+        <input id="noteSub" placeholder="Хичээл (Жишээ: Түүх)" />
+        <textarea id="noteBody" rows="3" placeholder="Хичээлийн товч тэмдэглэл..."></textarea>
+        <button onclick="addNote()" class="btn grad">+ Хадгалах</button>
       </div>
-      <div id="notesList" class="space-y-2.5"></div>
+      <div id="notesList"></div>
     </section>
 
-    <!-- 5. EXAMS -->
-    <section id="tab-exams" class="space-y-4 hide">
-      <div class="card p-4 space-y-3">
-        <h4 class="font-bold text-sm text-indigo-950">Шалгалт бүртгэх</h4>
-        <input id="exSub" placeholder="Шалгалтын хичээл" class="w-full p-2.5 text-sm rounded-xl border border-indigo-100 bg-indigo-50/30" />
-        <input id="exNote" placeholder="Сэдэв / Тэмдэглэл" class="w-full p-2.5 text-sm rounded-xl border border-indigo-100 bg-indigo-50/30" />
-        <input id="exDate" type="date" class="w-full p-2.5 text-sm rounded-xl border border-indigo-100 bg-indigo-50/30" />
-        <button onclick="addExam()" class="w-full py-2.5 rounded-xl grad text-white text-sm font-semibold">+ Шалгалт нэмэх</button>
+    <!-- 5. ШАЛГАЛТ -->
+    <section id="tab-exams" class="hide">
+      <div class="card">
+        <h4 style="font-size: 15px; margin-bottom: 10px;">Шалгалт бүртгэх</h4>
+        <input id="exSub" placeholder="Шалгалтын хичээл" />
+        <input id="exNote" placeholder="Сэдэв / Тэмдэглэл" />
+        <input id="exDate" type="date" />
+        <button onclick="addExam()" class="btn grad">+ Шалгалт нэмэх</button>
       </div>
-      <div id="examsList" class="space-y-2.5"></div>
+      <div id="examsList"></div>
     </section>
 
-    <!-- 6. GRADES -->
-    <section id="tab-grades" class="space-y-4 hide">
-      <div class="card p-5 text-center grad text-white">
-        <p class="text-xs text-indigo-100">Нийт дундаж оноо</p>
-        <h3 id="avgGrade" class="text-4xl font-bold mt-1">0.0</h3>
-      </div>
-      <div class="card p-4 space-y-3">
-        <h4 class="font-bold text-sm text-indigo-950">Дүн оруулах</h4>
-        <div class="grid grid-cols-3 gap-2">
-          <input id="grSub" placeholder="Хичээл" class="col-span-2 p-2.5 text-sm rounded-xl border border-indigo-100 bg-indigo-50/30" />
-          <input id="grScore" type="number" min="0" max="100" placeholder="Оноо (0-100)" class="p-2.5 text-sm rounded-xl border border-indigo-100 bg-indigo-50/30" />
-        </div>
-        <button onclick="addGrade()" class="w-full py-2.5 rounded-xl grad text-white text-sm font-semibold">+ Дүн нэмэх</button>
-      </div>
-      <div id="gradesList" class="space-y-2.5"></div>
-    </section>
-
-    <!-- 7. PROFILE -->
-    <section id="tab-profile" class="space-y-4 hide">
-      <div class="card p-5 space-y-3">
-        <h4 class="font-bold text-base text-indigo-950">Хувийн мэдээлэл</h4>
-        <div>
-          <label class="text-xs text-slate-500">Сурагчийн нэр</label>
-          <input id="profName" class="w-full p-2.5 text-sm rounded-xl border border-indigo-100 mt-1" />
-        </div>
-        <div>
-          <label class="text-xs text-slate-500">Анги, бүлэг</label>
-          <input id="profGrade" class="w-full p-2.5 text-sm rounded-xl border border-indigo-100 mt-1" />
-        </div>
+    <!-- 6. ДҮНГИЙН БҮРТГЭЛ -->
+    <section id="tab-grades" class="hide">
+      <div class="banner grad" style="text-align: center;">
+        <p style="font-size: 13px; opacity: 0.85;">Нийт дундаж оноо</p>
